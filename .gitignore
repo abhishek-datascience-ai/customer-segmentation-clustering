@@ -1,0 +1,9 @@
+venv/
+test_env/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+*.pyo
+*.pyd
+.env
+.DS_Store
