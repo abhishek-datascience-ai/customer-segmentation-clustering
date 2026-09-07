@@ -1,196 +1,91 @@
-# Customer Segmentation (Clustering)
+# Customer Segmentation Using K-Means Clustering
 
-## Project Overview
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![K-Means](https://img.shields.io/badge/Machine_Learning-K--Means-F7931E)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-Clustering-F7931E?logo=scikitlearn&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)
+![Plotly](https://img.shields.io/badge/Plotly-Visualization-3F4F75?logo=plotly&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
 
-Customer Segmentation is an unsupervised machine learning technique used to group customers based on similar characteristics.
+An unsupervised machine learning project that uses K-Means clustering to group mall customers by annual income and spending score. The repository includes exploratory analysis, reusable clustering code, generated outputs, and an interactive Streamlit dashboard.
 
-This project applies **K-Means Clustering** to segment customers based on their **Annual Income** and **Spending Score**.
+## Technologies
 
-The objective is to identify different types of customers so businesses can design **targeted marketing strategies**.
-
----
+- Python 3.12
+- pandas and NumPy
+- scikit-learn
+- Matplotlib, Seaborn, and Plotly
+- Streamlit
+- Jupyter Notebook
 
 ## Dataset
 
-Dataset used: **Mall Customers Dataset**
+The project uses the Mall Customers dataset, which contains 200 records and the following columns:
 
-Features in dataset:
+- `CustomerID`
+- `Gender`
+- `Age`
+- `Annual Income (k$)`
+- `Spending Score (1-100)`
 
-| Feature                | Description                    |
-| ---------------------- | ------------------------------ |
-| CustomerID             | Unique ID assigned to customer |
-| Gender                 | Male / Female                  |
-| Age                    | Customer age                   |
-| Annual Income (k$)     | Customer yearly income         |
-| Spending Score (1-100) | Customer spending behavior     |
-
-Dataset size:
-
-* 200 rows
-* 5 columns
-
----
-
-## Project Structure
-
-```
-customer_segmentation_clustering
-│
-├── data
-│   ├── Mall_Customers.csv
-│   ├── customers_clustered.csv
-│   ├── cluster_summary.csv
-│   └── customer_segments.png
-│
-├── notebooks
-│   └── segmentation.ipynb
-│
-├── src
-│   └── clustering.py
-│
-├── app
-│   └── streamlit_app.py
-│
-├── requirements.txt
-├── README.md
-└── .gitignore
-```
-
----
-
-## Project Workflow
-
-1. Dataset collection
-2. Data loading
-3. Data cleaning
-4. Exploratory Data Analysis (EDA)
-5. Feature selection
-6. Feature scaling
-7. Optimal cluster selection (Elbow Method)
-8. K-Means clustering
-9. Cluster visualization
-10. Cluster analysis
-11. Streamlit dashboard
-
----
-
-## Machine Learning Model
-
-Algorithm used:
-
-**K-Means Clustering**
-
-Steps performed:
-
-* StandardScaler used for feature normalization
-* Elbow Method used to determine optimal clusters
-* Optimal number of clusters selected: **5**
-
----
+The clustering model uses annual income and spending score as input features.
 
 ## Customer Segments
 
-The clustering algorithm divides customers into **five groups**:
-
-| Cluster   | Customer Type               |
-| --------- | --------------------------- |
-| Cluster 0 | Low income – low spending   |
+| Cluster | Customer type |
+|---|---|
+| Cluster 0 | Low income – low spending |
 | Cluster 1 | High income – high spending |
-| Cluster 2 | Average customers           |
-| Cluster 3 | High income – low spending  |
-| Cluster 4 | Low income – high spending  |
+| Cluster 2 | Average customers |
+| Cluster 3 | High income – low spending |
+| Cluster 4 | Low income – high spending |
 
-These segments help businesses perform **targeted marketing campaigns**.
+## Project Structure
 
----
-
-## Visualization
-
-Customer segments are visualized using:
-
-* Scatter plots
-* Cluster centroids
-* 3D interactive visualization (Plotly)
-
----
-
-## Streamlit Dashboard
-
-An interactive dashboard was created using **Streamlit** to visualize clustering results.
-
-Features:
-
-* Dataset preview
-* Cluster summary
-* Customer distribution per cluster
-* Cluster visualization
-* Interactive cluster selection
-
-Run the dashboard:
-
+```text
+customer-segmentation-clustering/
+|-- app/
+|   `-- streamlit_app.py
+|-- data/
+|   |-- Mall_Customers.csv
+|   |-- cluster_summary.csv
+|   |-- clustering_features.csv
+|   |-- customer_segmentation_3d.html
+|   |-- customer_segments.png
+|   |-- customers_cleaned.csv
+|   `-- customers_clustered.csv
+|-- notebooks/
+|   `-- segmentation.ipynb
+|-- src/
+|   `-- clustering.py
+|-- .gitignore
+|-- LICENSE
+|-- README.md
+`-- requirements.txt
 ```
-streamlit run app/streamlit_app.py
-```
-
----
 
 ## Installation
 
-Clone repository:
-
-```
+```bash
 git clone https://github.com/abhishek-datascience-ai/customer-segmentation-clustering.git
-```
-
-Navigate to project folder:
-
-```
 cd customer-segmentation-clustering
-```
-
-Install dependencies:
-
-```
 pip install -r requirements.txt
 ```
 
-Run Streamlit app:
+## Usage
 
+Run the clustering script:
+
+```bash
+python src/clustering.py
 ```
+
+Run the dashboard:
+
+```bash
 streamlit run app/streamlit_app.py
 ```
 
----
+## License
 
-## Key Learnings
-
-* Unsupervised learning techniques
-* K-Means clustering algorithm
-* Feature scaling using StandardScaler
-* Elbow method for optimal cluster selection
-* Data visualization using Matplotlib, Seaborn and Plotly
-* Building interactive ML dashboards using Streamlit
-* Structuring professional machine learning projects
-
----
-
-## Future Improvements
-
-* Add more features for segmentation
-* Apply hierarchical clustering
-* Deploy Streamlit app on cloud
-* Use larger real-world datasets
-* Integrate customer recommendation system
-
----
-
-## Technologies Used
-
-* Python
-* Pandas
-* NumPy
-* Matplotlib
-* Seaborn
-* Scikit-learn
-* Plotly
-* Streamlit
+This project is available under the MIT License. See [LICENSE](LICENSE) for details.
